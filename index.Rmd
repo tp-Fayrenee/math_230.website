@@ -65,4 +65,6 @@ p1
 knitr::include_graphics("permutation.jpg")
 ```
 
-
+```{r}
+knitr::include_graphics("stat_test.jpg")
+```
