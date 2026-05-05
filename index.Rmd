@@ -60,11 +60,11 @@ p1
 (p2 + p3) + plot_layout(ncol = 2)
 ```
 ## __________________________________________
+```{r}
+knitr::include_graphics("stat_test.jpg")
+```
 
 ```{r}
 knitr::include_graphics("permutation.jpg")
 ```
 
-```{r}
-knitr::include_graphics("stat_test.jpg")
-```
