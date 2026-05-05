@@ -1,0 +1,16 @@
+name: "math_230.website"
+title: "MATH 230 work"
+description: |
+  MATH 230 work
+output_dir: "docs"
+navbar:
+  right:
+    - text: "Home"
+      href: index.html
+    - text: "About"
+      href: about.html
+    - text: "Past Course Visualization"
+      href: past_viz.html
+    - text: "NYC Airbnb Analysis"
+      href: airbnb_viz.html
+output: distill::distill_article

@@ -1,0 +1,63 @@
+---
+title: "Past work"
+description: |
+  A trial journal of mine.
+output: distill::distill_article
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
+```{r, echo=FALSE}
+library(imager)
+library(dplyr)
+```
+
+## Generative artwork:
+```{r}
+knitr::include_graphics("flametree_plot.png")
+#plot(img1)
+```
+**Flametree **
+
+
+```{r}
+knitr::include_graphics("flow.png")
+#plot(img1)
+```
+**Colorful blobs **
+
+
+```{r}
+knitr::include_graphics("watercolor.png")
+#plot(img1)
+```
+**Watercolor dots **
+
+
+## Confidence interval dashboard:
+```{r}
+knitr::include_graphics("dashboard.PNG")
+#plot(img1)
+```
+**Confidence interval dashboard **
+
+Adjusting the sections in the left see how the confidence intervals and other related characteristics. 
+
+
+## Ggplot():
+```{r}
+knitr::include_graphics("ggplot.jpg")
+#plot(img1)
+```
+**HDR plot of GDP per capita vs. Life Expectancy **
+
+```{r}
+knitr::include_graphics("hdr_ggplot.jpg")
+#plot(img1)
+```
+**HDR plot of GDP per capita vs. Life Expectancy ** (Black & White)
+
+HDR (High Dynamic Range) histogram shows a clear non-linear, positive correlation. As GDP per capita increases, life expectancy rises sharply before "leveling off" at high income levels.

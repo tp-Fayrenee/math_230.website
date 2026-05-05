@@ -1,0 +1,189 @@
+---
+title: "NYC Airbnb analysis"
+description: |
+  Short analysis on area, price, type of Airbnbs in NYC
+output: distill::distill_article
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+
+```{r, echo=FALSE}
+library(dplyr)
+library(readr)
+library(ggplot2)
+```
+
+```{r, echo=FALSE}
+listings <- read.csv("NYC-Airbnb-2023.csv")
+
+#listings
+```
+
+
+```{r, include=FALSE}
+# Data cleaning
+unique(listings$neighbourhood_group)
+unique(listings$room_type)
+
+neighbourhood_group <- factor(listings$neighbourhood_group, levels=c("Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"))
+
+room_type <- factor(listings$room_type, levels=c("Entire home/apt", "Private room", "Hotel room", "Shared room"))
+
+```
+
+NYC is one of the most popular travel destination in the world. Followed by that, the demand for Airbnbs are high. We now look into the relationship of the number of airbnbs in the city, along with pricing aspects.
+
+
+```{r}
+# Viz
+# Count by Neighborhood 
+ggplot(listings, aes(x = neighbourhood_group)) +
+  geom_bar(fill = "steelblue") +
+  geom_text(stat = 'count', aes(label = after_stat(count)), vjust = -0.5) +
+  scale_y_continuous(limits = c(0, 20000)) +
+  labs(title = "Count of Airbnb houses by Neighborhood group",
+       x = "Group",
+       y = "Number of houses") +
+  theme_bw()
+```
+*Figure 1: Bar chart on count of Airbnb houses by Neighborhood*
+
+```{r}
+# Count by Neighborhood 
+ggplot(listings, aes(x = room_type)) +
+  geom_bar(fill = "azure3") +
+  geom_text(stat = 'count', aes(label = after_stat(count)), vjust = -0.5) +
+  scale_y_continuous(limits = c(0, 30000)) +
+  labs(title = "Count of Airbnb houses by different type",
+       x = "Group",
+       y = "Number of houses") +
+  theme_bw()
+```
+*Figure 2: Bar chart on Count of Airbnb houses by different type*
+
+From these, we saw that a majority of airbnbs are in Manhattan and Brooklyn, followed by Queens. By type of airbnb, we have the entire home/apt took the majority. The second place is for private room. Compared to them, there are approximately a hundred times fewer host having hotel room and shared room on Airbnb. 
+
+```{r}
+# Basic cross-tabulation
+cond_table <- table(listings$neighbourhood_group, listings$room_type)
+
+# Print the table
+cond_table
+```
+*Figure 3: Table of Airbnbs by different types across 5 main areas*
+
+```{r}
+ggplot(listings, aes(x = neighbourhood_group, fill = room_type)) +
+  geom_bar(position = "stack") +
+  labs(title = "Room Type Composition by different areas",
+       x = "Neighborhood group",
+       y = "Number of Listings",
+       fill = "Room Type") +
+  theme_bw()
+```
+*Figure 4: Room type Composition by 5 main areas*
+
+We then look into the distribution of prices:
+
+```{r}
+ggplot(listings, aes(x = price)) +
+  geom_histogram(fill = "steelblue", color = "white", bins = 20) +
+  scale_x_log10(breaks = c(10, 100, 1000, 10000), 
+                labels = c("$10", "$100", "$1k", "$10k")) +
+  annotation_logticks(sides = "b") + # Adds the little "ruler" marks at the bottom
+  labs(title = "Distribution of Airbnb houses' prices",
+       x = "Log(price)",
+       y = "Count") +
+  theme_bw()
+```
+*Figure 5: Distribution of Airbnbs' price*
+
+The distribution shows that a majority of airbnbs are around 100-200 dollars. However, we have a considerable airbnbs that set the price above 1000 dollars.
+
+```{r}
+ggplot(listings, aes(x=room_type, y = price)) +
+  geom_boxplot(fill = "steelblue", color = "black") +
+  #scale_y_continuous(limits = c(0, 500)) +
+  scale_y_log10(breaks = c(10, 100, 1000, 10000), 
+                labels = c("$10", "$100", "$1k", "$10k")) +
+  labs(title = "Price Distribution by Room type",
+       x = "Type of houses",
+       y = "Log(Price)") +
+  theme_bw()
+```
+*Figure 6: Price Distribution by different types of houses*
+
+We look into the how different of pricing across all main areas in NYC. 
+
+```{r}
+ggplot(listings, aes(x = neighbourhood_group, y = log10(price), fill = neighbourhood_group)) +
+  geom_violin(show.legend = FALSE) +
+  scale_y_log10(breaks = c(10, 100, 1000, 10000), 
+                labels = c("$10", "$100", "$1k", "$10k")) +
+  labs(title = "Pricing by Neighborhood group",
+       x = "Neighborhood group",
+       y = "Log(price)") +
+  #scale_fill_brewer(palette = "Pastel1") +
+  theme_bw()
+```
+*Figure 7: Pricing by Neighborhood group*
+
+The green violin (Manhattan) is physically higher on the y-axis than the others, confirming it is the most expensive borough on average. Also, these violins have a similar shape at a lower point on the axis, indicating a more affordable, consistent price floor.
+
+```{r}
+library(ggplot2)
+library(ggrepel)
+library(dplyr)
+
+# 1. Prepare data with Outlier flag
+listings_with_type <- listings %>%
+  mutate(is_outlier = ifelse(price > 1000, "Luxury Outlier", "Standard"))
+
+# 2. Calculate center points for borough labels
+labels_data <- listings %>%
+  group_by(neighbourhood_group) %>%
+  summarize(lat = mean(latitude), lon = mean(longitude))
+
+# 3. Plotting
+ggplot(listings_with_type, aes(x = longitude, y = latitude)) +
+  # Main Points Layer
+  geom_point(aes(color = price, shape = is_outlier, size = is_outlier), alpha = 0.5) +
+  
+  
+  # Manual adjustments for shapes and sizes
+  scale_shape_manual(values = c("Luxury Outlier" = 17, "Standard" = 16)) +
+  scale_size_manual(values = c("Luxury Outlier" = 2.5, "Standard" = 0.5)) +
+  
+  # Color scale
+  scale_color_gradientn(colors = c("blue", "green", "yellow", "red"), 
+                        limits = c(0, 1000), oob = scales::squish) +
+  
+  # Neighborhood Labels
+  geom_label_repel(data = labels_data, aes(x = lon, y = lat, label = neighbourhood_group),
+                   fill = "white", alpha = 0.9, fontface = "bold") +
+  
+  labs(title = "NYC Airbnb Price Map",
+       x = "Longitude", y = "Latitude") +
+  theme_bw()
+```
+*Figure 8: NYC Airbnb Price map*
+
+From this map, there is a high concentration of expensive airbnbs in Manhattan and Brooklyn (slightly). However, there are potential listings that are not reliable, meaning they are skepically high-priced. To look into this more detailed, we flagged any listings that are listed higher than 2500 dollars and having fewer than 10 reviews in total. 
+
+```{r}
+ggplot(listings, aes(x = number_of_reviews, y = price)) +
+  geom_point(alpha = 0.5, aes(color = price > 2500 & number_of_reviews < 10)) +
+  coord_cartesian(ylim = c(0, 10000)) +
+  scale_color_manual(values = c("black", "red")) +
+  labs(title = "Price vs. Number of Reviews",
+       color = "High Price (>$2500) &\nfewer than 10 \nreviews recorded",
+       x="Number of Reviews",
+       y="Price") +
+  theme_bw()
+```
+*Figure 9: Scatterplot of Price vs. Number of Reviews*
+
+

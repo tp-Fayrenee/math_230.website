@@ -1,0 +1,68 @@
+---
+title: "MATH 230 work"
+description: |
+  Fayrene and her work!
+site: distill::distill_website
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+
+# Learn more about creating websites with Distill at:
+# https://rstudio.github.io/distill/website.html
+
+# Learn more about publishing to GitHub Pages at:
+# https://rstudio.github.io/distill/publish_website.html#github-pages
+
+```
+
+
+```{r, echo=FALSE}
+library(dplyr)
+library(readr)
+library(patchwork)
+library(ggplot2)
+```
+
+
+```{r}
+knitr::include_graphics("Dear Data_page-0001.jpg")
+```
+
+
+```{r}
+knitr::include_graphics("Dear Data_page-0002.jpg")
+```
+**Dear Data work -**A week of Studying
+
+## __________________________________________
+```{r}
+library(patchwork)
+#install.packages("magick")
+library(magick)
+library(cowplot)
+
+# 1. Read the images
+img1_raw <- image_read("flametree_plot.png")
+img2_raw <- image_read("student_density.png")
+img3_raw <- image_read("student_density_2.png")
+
+# 2. Convert them to ggplot-compatible objects
+p1 <- ggdraw() + draw_image(img1_raw)
+p2 <- ggdraw() + draw_image(img2_raw)
+p3 <- ggdraw() + draw_image(img3_raw)
+
+p1
+```
+## __________________________________________
+```{r}
+# 3. Now you can use patchwork syntax!
+(p2 + p3) + plot_layout(ncol = 2)
+```
+## __________________________________________
+
+```{r}
+knitr::include_graphics("permutation.jpg")
+```
+
+

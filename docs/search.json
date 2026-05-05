@@ -1,0 +1,37 @@
+{
+  "articles": [
+    {
+      "path": "about.html",
+      "title": "About this site",
+      "description": "Some additional details about the website, the author, and other information!",
+      "author": [],
+      "contents": "\r\n=> Fayrene Nguyen\r\nWebsite:\r\nCollections of my work! :))\r\nAuthor:\r\nFayrene, currently a senior, on a mission to collect uni artifacts.\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-05-04T21:34:33-04:00"
+    },
+    {
+      "path": "airbnb_viz.html",
+      "title": "NYC Airbnb analysis",
+      "description": "Short analysis on area, price, type of Airbnbs in NYC\n",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\n\r\n\r\n\r\nNYC is one of the most popular travel destination in the world. Followed by that, the demand for Airbnbs are high. We now look into the relationship of the number of airbnbs in the city, along with pricing aspects.\r\n\r\n\r\n\r\nFigure 1: Bar chart on count of Airbnb houses by Neighborhood\r\n\r\n\r\n\r\nFigure 2: Bar chart on Count of Airbnb houses by different type\r\nFrom these, we saw that a majority of airbnbs are in Manhattan and Brooklyn, followed by Queens. By type of airbnb, we have the entire home/apt took the majority. The second place is for private room. Compared to them, there are approximately a hundred times fewer host having hotel room and shared room on Airbnb.\r\n\r\n               \r\n                Entire home/apt Hotel room Private room Shared room\r\n  Bronx                     772          1          876          42\r\n  Brooklyn                 8913          8         7132         184\r\n  Manhattan               11252        180         6013         213\r\n  Queens                   3093          8         3681         134\r\n  Staten Island             249          0          177           3\r\n\r\nFigure 3: Table of Airbnbs by different types across 5 main areas\r\n\r\n\r\n\r\nFigure 4: Room type Composition by 5 main areas\r\nWe then look into the distribution of prices:\r\n\r\n\r\n\r\nFigure 5: Distribution of Airbnbs’ price\r\nThe distribution shows that a majority of airbnbs are around 100-200 dollars. However, we have a considerable airbnbs that set the price above 1000 dollars.\r\n\r\n\r\n\r\nFigure 6: Price Distribution by different types of houses\r\nWe look into the how different of pricing across all main areas in NYC.\r\n\r\n\r\n\r\nFigure 7: Pricing by Neighborhood group\r\nThe green violin (Manhattan) is physically higher on the y-axis than the others, confirming it is the most expensive borough on average. Also, these violins have a similar shape at a lower point on the axis, indicating a more affordable, consistent price floor.\r\n\r\n\r\n\r\nFigure 8: NYC Airbnb Price map\r\nFrom this map, there is a high concentration of expensive airbnbs in Manhattan and Brooklyn (slightly). However, there are potential listings that are not reliable, meaning they are skepically high-priced. To look into this more detailed, we flagged any listings that are listed higher than 2500 dollars and having fewer than 10 reviews in total.\r\n\r\n\r\n\r\nFigure 9: Scatterplot of Price vs. Number of Reviews\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-05-04T21:34:43-04:00"
+    },
+    {
+      "path": "index.html",
+      "title": "MATH 230 work",
+      "description": "Fayrene and her work!\n",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nDear Data work -A week of Studying\r\n__________________________________________\r\n\r\n\r\n\r\n__________________________________________\r\n\r\n\r\n\r\n__________________________________________\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-05-04T21:34:48-04:00"
+    },
+    {
+      "path": "past_viz.html",
+      "title": "Past work",
+      "description": "A trial journal of mine.\n",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\nGenerative artwork:\r\n\r\n\r\n\r\nFlametree \r\n\r\n\r\n\r\nColorful blobs \r\n\r\n\r\n\r\nWatercolor dots \r\nConfidence interval dashboard:\r\n\r\n\r\n\r\nConfidence interval dashboard \r\nAdjusting the sections in the left see how the confidence intervals and other related characteristics.\r\nGgplot():\r\n\r\n\r\n\r\nHDR plot of GDP per capita vs. Life Expectancy \r\n\r\n\r\n\r\nHDR plot of GDP per capita vs. Life Expectancy  (Black & White)\r\nHDR (High Dynamic Range) histogram shows a clear non-linear, positive correlation. As GDP per capita increases, life expectancy rises sharply before “leveling off” at high income levels.\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-05-04T21:34:49-04:00"
+    }
+  ],
+  "collections": []
+}
